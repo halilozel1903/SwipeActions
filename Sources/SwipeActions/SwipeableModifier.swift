@@ -88,6 +88,9 @@ struct SwipeableModifier: ViewModifier {
         .onChange(of: isGestureActive) { _, isActive in
             if !isActive { dragCancelled() }
         }
+        .onChange(of: size.width) { _, _ in
+            snapOpenRowToWidth()
+        }
         .onAppear {
             syncWithGroup(group?.openRow, animated: false)
         }
@@ -360,6 +363,17 @@ struct SwipeableModifier: ViewModifier {
             }
         } else if offset != 0 {
             close(notifyingGroup: false)
+        }
+    }
+
+    /// An open row whose width changed (first layout, rotation, a resized container) moves to the
+    /// open width for its new size, which can differ when the buttons are wider than the row was.
+    private func snapOpenRowToWidth() {
+        guard debugProgress == nil, removal == .none, dragAxis == nil,
+              let side = SwipeGeometry.revealedSide(for: offset) else { return }
+        let target = geometry.restingOffset(for: .open(side))
+        if offset != target {
+            offset = target
         }
     }
 
