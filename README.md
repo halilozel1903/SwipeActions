@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/SwipeActions/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/SwipeActions/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/SwiftUI-any%20view-5856D6" alt="SwiftUI, any view">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
@@ -107,7 +107,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/SwipeActions", from: "1.0.0"),
+    .package(url: "https://github.com/halilozel1903/SwipeActions", from: "1.1.0"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: ["SwipeActions"]),
@@ -258,7 +258,7 @@ Run `SwipeActionsDemo` on an iPhone simulator. The **Inbox** tab is a mail-like 
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ (macOS 14+ for running the tests)
 
 ## Contributing
